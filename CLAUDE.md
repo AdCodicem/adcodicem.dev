@@ -37,7 +37,8 @@ pre-commit run --all-files
   takes one of the static web app's two custom domains (Free plan).
 - Workflows pin actions by full SHA and are locked in
   `.github/workflows/actions.lock`: after changing a `uses:`, run
-  `gh actions-lock`.
+  `gh actions-lock --no-narrow`, since without the flag it rewrites the SHA
+  pins into tags.
 - A decision that outlives a change is an ADR in `docs/adr/`; a changed
   decision is superseded by a new record, never edited.
 - Everything is written in American English.
