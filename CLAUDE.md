@@ -1,0 +1,50 @@
+# CLAUDE.md
+
+Guidance for Claude Code in this repository. One rule per bullet: the fact or
+the instruction, then why in one clause, with exact names.
+
+## What this is
+
+AdCodicem's personal site (articles, resume) at `www.adcodicem.dev`, with
+subdomains in the same zone. The site's stack is not chosen yet; today the
+repository holds its standard (CI behind `gate`, lint, Renovate, pre-commit) and
+its infrastructure under `infra/`.
+
+## Commands
+
+```bash
+az bicep lint --file infra/main.bicep
+az bicep build-params --file infra/main.bicepparam --stdout > /dev/null
+az bicep format --pattern './infra/**/*.bicep' && az bicep format --pattern './infra/*.bicepparam'
+pre-commit run --all-files
+```
+
+## Rules
+
+- Pull request titles are Conventional Commits; they become the squash commit
+  on `main`.
+- `ci.yml` runs every job on every pull request, and `gate` needs them all: a
+  new job goes into `gate.needs`, never behind a `paths` filter.
+- A merge deploys nothing: `deploy.yml` runs only on a dispatch from `main`,
+  because GitHub Free gives a private repository no environment to gate it
+  (ADR 0002 of the platform repository, `AdCodicem/infra`).
+- `infra/` holds only this site's resources (static web app, DNS zone); the
+  resource group, identities, budget and Log Analytics belong to the platform
+  repository.
+- Every value lives in `infra/main.bicepparam`; Azure Verified Modules first,
+  pinned to an exact version.
+- A subdomain served by another app is a record of the zone here; it never
+  takes one of the static web app's two custom domains (Free plan).
+- Workflows pin actions by full SHA and are locked in
+  `.github/workflows/actions.lock`: after changing a `uses:`, run
+  `gh actions-lock`.
+- A decision that outlives a change is an ADR in `docs/adr/`; a changed
+  decision is superseded by a new record, never edited.
+- Everything is written in American English.
+
+## Known traps
+
+- `bindCustomDomain` stays false until OVH delegates the domain to the Azure
+  zone: validation fails before.
+- The apex is bound once by hand in the portal ("Custom domain on Azure DNS"),
+  which writes its own TXT validation record.
