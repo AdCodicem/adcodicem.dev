@@ -2,7 +2,8 @@
 
 AdCodicem's personal site: articles and resume, at <https://www.adcodicem.dev>,
 with subdomains in the same DNS zone. The site's stack is not chosen yet: this
-repository holds the repository standard and the infrastructure only.
+repository holds the repository standard and the infrastructure only. The
+diagrams are in [docs/architecture.md](docs/architecture.md).
 
 ## Layout
 
