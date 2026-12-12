@@ -6,8 +6,8 @@ param domain = 'adcodicem.dev'
 param staticWebAppLocation = 'eastus2'
 param staticWebAppSku = 'Free'
 
-// true once OVH delegates adcodicem.dev to the zone's name servers.
-param bindCustomDomain = false
+// OVH delegates adcodicem.dev to the zone's name servers (2026-12-12).
+param bindCustomDomain = true
 
 // Mail stays at OVH (MX Plan): its records, read from the OVH zone on 2026-12-11.
 // The OVH zone's `1|www…` TXT record (its old web redirection) is not kept.
@@ -48,6 +48,20 @@ param srvRecords = [
     ttl: 3600
     srvRecords: [
       { priority: 0, weight: 0, port: 443, target: 'mailconfig.ovh.net' }
+    ]
+  }
+  {
+    name: '_imaps._tcp'
+    ttl: 3600
+    srvRecords: [
+      { priority: 0, weight: 0, port: 993, target: 'ssl0.ovh.net' }
+    ]
+  }
+  {
+    name: '_submission._tcp'
+    ttl: 3600
+    srvRecords: [
+      { priority: 0, weight: 0, port: 465, target: 'ssl0.ovh.net' }
     ]
   }
 ]
