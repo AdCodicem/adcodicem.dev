@@ -5,7 +5,7 @@
 // deployment stack by .github/workflows/deploy.yml; values in main.bicepparam.
 targetScope = 'resourceGroup'
 
-import { mxType, txtType, cnameType } from 'br/public:avm/res/network/dns-zone:0.6.2'
+import { mxType, txtType, cnameType, srvType } from 'br/public:avm/res/network/dns-zone:0.6.2'
 
 @description('Apex domain of the site; the site itself is served on www.')
 param domain string
@@ -29,8 +29,11 @@ param mxRecords mxType[]
 @description('TXT records to keep from the previous DNS host (SPF, DMARC, verifications).')
 param txtRecords txtType[]
 
-@description('Other CNAME records to keep from the previous DNS host (DKIM).')
+@description('Other CNAME records to keep from the previous DNS host (mail client hosts, DKIM).')
 param cnameRecords cnameType[]
+
+@description('SRV records to keep from the previous DNS host (mail autodiscovery).')
+param srvRecords srvType[]
 
 @description('Tags applied to every resource.')
 param tags object
@@ -74,6 +77,7 @@ module zone 'br/public:avm/res/network/dns-zone:0.6.2' = {
       cnameRecords
     )
     mx: mxRecords
+    srv: srvRecords
     txt: txtRecords
   }
 }

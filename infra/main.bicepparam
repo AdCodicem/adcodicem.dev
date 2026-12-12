@@ -32,7 +32,25 @@ param txtRecords = [
     ]
   }
 ]
-param cnameRecords = []
+// The mail client hosts and autodiscovery OVH's zone publishes for MX Plan (read from
+// public DNS on 2026-12-12). Its `ftp` record (the old web hosting) is not kept.
+param cnameRecords = [
+  { name: 'mail', ttl: 3600, cnameRecord: { cname: 'ssl0.ovh.net' } }
+  { name: 'imap', ttl: 3600, cnameRecord: { cname: 'ssl0.ovh.net' } }
+  { name: 'smtp', ttl: 3600, cnameRecord: { cname: 'ssl0.ovh.net' } }
+  { name: 'pop3', ttl: 3600, cnameRecord: { cname: 'ssl0.ovh.net' } }
+  { name: 'autodiscover', ttl: 3600, cnameRecord: { cname: 'mailconfig.ovh.net' } }
+  { name: 'autoconfig', ttl: 3600, cnameRecord: { cname: 'mailconfig.ovh.net' } }
+]
+param srvRecords = [
+  {
+    name: '_autodiscover._tcp'
+    ttl: 3600
+    srvRecords: [
+      { priority: 0, weight: 0, port: 443, target: 'mailconfig.ovh.net' }
+    ]
+  }
+]
 
 param tags = {
   site: 'adcodicem'
