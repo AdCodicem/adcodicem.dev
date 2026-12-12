@@ -45,7 +45,8 @@ pre-commit run --all-files
 
 ## Known traps
 
-- `bindCustomDomain` stays false until OVH delegates the domain to the Azure
-  zone: validation fails before.
-- The apex is bound once by hand in the portal ("Custom domain on Azure DNS"),
-  which writes its own TXT validation record.
+- `bindCustomDomain` stays false until `www` and the apex were bound once by
+  hand (README): the deploy identity can't read the status of a new binding, so
+  the deployment that creates one hangs.
+- Keep `isDefault: true` on the `www` binding: the Bicep type lacks it, but a
+  deployment without it turns the apex redirect off.

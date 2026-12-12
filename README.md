@@ -31,11 +31,23 @@ platform's outputs: `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`,
 2. At OVH, replace the domain's DNS servers with the zone's four name servers
    (`az network dns zone show -g rg-adcodicem -n adcodicem.dev --query nameServers`).
    The domain stays registered at OVH.
-3. Set `bindCustomDomain = true` in `infra/main.bicepparam` and deploy:
-   `www.adcodicem.dev` is validated through its CNAME.
-4. In the portal, static web app › Custom domains › Add › **Custom domain on
-   Azure DNS**, pick `adcodicem.dev` for the apex, then make `www` the default
-   domain.
+3. Bind both names by hand, once, signed in with `az login` as an owner. The first
+   binding can't come from **deploy**: Azure serves its status at subscription
+   scope, where the deploy identity reads nothing, and the deployment hangs.
+
+   ```bash
+   az staticwebapp hostname set -g rg-adcodicem -n stapp-adcodicem --hostname www.adcodicem.dev
+   az staticwebapp hostname set -g rg-adcodicem -n stapp-adcodicem --hostname adcodicem.dev \
+     --validation-method dns-txt-token --no-wait
+   az staticwebapp hostname show -g rg-adcodicem -n stapp-adcodicem --hostname adcodicem.dev \
+     --query validationToken -o tsv
+   az network dns record-set txt add-record -g rg-adcodicem -z adcodicem.dev -n '@' -v <token>
+   ```
+
+   The apex is ready once `hostname show` reports `Ready`, an hour or more later.
+4. Set `bindCustomDomain = true` in `infra/main.bicepparam` and deploy: both bindings
+   are then part of the stack, `www.adcodicem.dev` becomes the default domain, to
+   which the apex redirects, and the validation token, no longer needed, goes away.
 
 ## Working on it
 
