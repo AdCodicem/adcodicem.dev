@@ -50,6 +50,20 @@ param srvRecords = [
       { priority: 0, weight: 0, port: 443, target: 'mailconfig.ovh.net' }
     ]
   }
+  {
+    name: '_imaps._tcp'
+    ttl: 3600
+    srvRecords: [
+      { priority: 0, weight: 0, port: 993, target: 'ssl0.ovh.net' }
+    ]
+  }
+  {
+    name: '_submission._tcp'
+    ttl: 3600
+    srvRecords: [
+      { priority: 0, weight: 0, port: 465, target: 'ssl0.ovh.net' }
+    ]
+  }
 ]
 
 param tags = {
