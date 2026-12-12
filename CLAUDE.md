@@ -48,5 +48,5 @@ pre-commit run --all-files
 - `bindCustomDomain` stays false until `www` and the apex were bound once by
   hand (README): the deploy identity can't read the status of a new binding, so
   the deployment that creates one hangs.
-- The default domain (`www`) is set by hand in the portal: Bicep has no property
-  for it.
+- Keep `isDefault: true` on the `www` binding: the Bicep type lacks it, but a
+  deployment without it turns the apex redirect off.
