@@ -22,7 +22,8 @@ pre-commit run --all-files
 ## Rules
 
 - Pull request titles are Conventional Commits; they become the squash commit
-  on `main`.
+  on `main`. `pr-title.yml` checks them apart from `lint.yml`, so that editing
+  a pull request reruns no other check.
 - `ci.yml` runs every job on every pull request, and `gate` needs them all: a
   new job goes into `gate.needs`, never behind a `paths` filter.
 - `ci.yml` and `lint.yml` run on pull requests only, in few jobs on
