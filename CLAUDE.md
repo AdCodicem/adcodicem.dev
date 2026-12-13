@@ -34,6 +34,9 @@ pre-commit run --all-files
   or `lint.yml`, because a cache saved by a pull request serves only that pull
   request: the hooks built there land in `main`'s cache, which every pull
   request restores instead of building them again (a minute and a half).
+- `pre-commit install` once per clone (a cloud session's
+  `.claude/hooks/session-start.sh` does it): a commit then runs the hooks
+  `lint.yml` runs, actionlint and zizmor included.
 - A merge deploys nothing: `deploy.yml` runs only on a dispatch from `main`,
   because GitHub Free gives a private repository no environment to gate it
   (ADR 0002 of the platform repository, `AdCodicem/infra`).
