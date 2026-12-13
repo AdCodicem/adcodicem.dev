@@ -25,6 +25,15 @@ pre-commit run --all-files
   on `main`.
 - `ci.yml` runs every job on every pull request, and `gate` needs them all: a
   new job goes into `gate.needs`, never behind a `paths` filter.
+- `ci.yml` and `lint.yml` run on pull requests only, in few jobs on
+  `ubuntu-slim`, because Actions minutes are counted on this private repository
+  and each job is billed by the started minute (ADR 0003 of `AdCodicem/infra`);
+  a job goes on `ubuntu-latest` only when it needs Docker, more than one CPU or
+  more than 15 minutes.
+- `lint.yml` also runs on a push to `main` that changes `.pre-commit-config.yaml`
+  or `lint.yml`, because a cache saved by a pull request serves only that pull
+  request: the hooks built there land in `main`'s cache, which every pull
+  request restores instead of building them again (a minute and a half).
 - A merge deploys nothing: `deploy.yml` runs only on a dispatch from `main`,
   because GitHub Free gives a private repository no environment to gate it
   (ADR 0002 of the platform repository, `AdCodicem/infra`).
