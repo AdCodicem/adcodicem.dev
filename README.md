@@ -68,4 +68,8 @@ az bicep build-params --file infra/main.bicepparam --stdout > /dev/null
 ```
 
 Pull request titles are Conventional Commits; they become the squash commit on
-`main`. All rights reserved: this repository is private and has no license.
+`main`.
+
+## License
+
+The code is under the [MIT license](LICENSE).
