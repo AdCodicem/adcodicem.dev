@@ -43,13 +43,14 @@ flowchart LR
   end
   subgraph here["AdCodicem/adcodicem.dev"]
     pr["Pull request<br/>ci.yml: bicep lint, what-if"]
-    dispatch["Dispatch from main<br/>deploy.yml: stack adcodicem"]
+    dispatch["Dispatch from main, approved in production<br/>deploy.yml: stack adcodicem"]
   end
   pr -- "OIDC, subject pull_request" --> plan
-  dispatch -- "OIDC, subject main" --> deploy
+  dispatch -- "OIDC, subject environment:production" --> deploy
   deploy --> rg
   plan -. "read" .-> rg
 ```
 
-A merge deploys nothing: `deploy.yml` runs only when dispatched from `main` (ADR 0002 of the
-platform repository).
+A merge deploys nothing: `deploy.yml` runs only when dispatched from `main`, and its job that
+holds the deploy identity waits for the maintainer's approval in the `production` environment
+(ADR 0002).
