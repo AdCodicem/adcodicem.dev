@@ -11,7 +11,8 @@ diagrams are in [docs/architecture.md](docs/architecture.md).
 | --- | --- |
 | `infra/` | Bicep: the static web app (Free plan) and the `adcodicem.dev` DNS zone, in `rg-adcodicem` |
 | `.github/workflows/ci.yml` | Bicep lint, build, format, and what-if on pull requests, behind `gate` |
-| `.github/workflows/deploy.yml` | the `adcodicem` deployment stack, on a dispatch from `main` |
+| `.github/workflows/codeql.yml` | CodeQL over the workflows |
+| `.github/workflows/deploy.yml` | the `adcodicem` deployment stack, on a dispatch from `main`, approved in the `production` environment |
 
 The resource group, the deploy and plan identities, the budget and the shared
 Log Analytics workspace come from the private platform repository
@@ -19,8 +20,9 @@ Log Analytics workspace come from the private platform repository
 
 ## Deploying
 
-A merge deploys nothing: run **deploy** from the Actions tab, on `main`. It
-needs these repository variables (identifiers, not secrets), from the
+A merge deploys nothing: run **deploy** from the Actions tab, on `main`, then
+approve its `infrastructure` job, which waits in the `production` environment.
+It needs these repository variables (identifiers, not secrets), from the
 platform's outputs: `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`,
 `AZURE_CLIENT_ID`, `AZURE_PLAN_CLIENT_ID`, `AZURE_RESOURCE_GROUP`
 (`rg-adcodicem`).
@@ -68,4 +70,8 @@ az bicep build-params --file infra/main.bicepparam --stdout > /dev/null
 ```
 
 Pull request titles are Conventional Commits; they become the squash commit on
-`main`. All rights reserved: this repository is private and has no license.
+`main`.
+
+## License
+
+The code is under the [MIT license](LICENSE).

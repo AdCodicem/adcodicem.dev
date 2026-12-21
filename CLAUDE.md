@@ -7,8 +7,9 @@ the instruction, then why in one clause, with exact names.
 
 AdCodicem's personal site (articles, resume) at `www.adcodicem.dev`, with
 subdomains in the same zone. The site's stack is not chosen yet; today the
-repository holds its standard (CI behind `gate`, lint, Renovate, pre-commit) and
-its infrastructure under `infra/`.
+repository holds its standard (CI behind `gate`, lint, CodeQL, Scorecard,
+Renovate, pre-commit) and its infrastructure under `infra/`. It is public, its
+code under the MIT license (ADR 0002).
 
 ## Commands
 
@@ -24,23 +25,22 @@ pre-commit run --all-files
 - Pull request titles are Conventional Commits; they become the squash commit
   on `main`. `pr-title.yml` checks them apart from `lint.yml`, so that editing
   a pull request reruns no other check.
-- `ci.yml` runs every job on every pull request, and `gate` needs them all: a
-  new job goes into `gate.needs`, never behind a `paths` filter.
-- `ci.yml` and `lint.yml` run on pull requests only, in few jobs on
-  `ubuntu-slim`, because Actions minutes are counted on this private repository
-  and each job is billed by the started minute (ADR 0003 of `AdCodicem/infra`);
-  a job goes on `ubuntu-latest` only when it needs Docker, more than one CPU or
-  more than 15 minutes.
-- `lint.yml` also runs on a push to `main` that changes `.pre-commit-config.yaml`
-  or `lint.yml`, because a cache saved by a pull request serves only that pull
-  request: the hooks built there land in `main`'s cache, which every pull
-  request restores instead of building them again (a minute and a half).
+- `ci.yml`, `lint.yml` and `codeql.yml` run on every pull request and every
+  push to `main`: the repository is public, so Actions minutes are free
+  (ADR 0002).
+- `ci.yml` runs every job, and `gate` needs them all: a new job goes into
+  `gate.needs`, never behind a `paths` filter.
+- The rulesets require `gate`, `pr-title`, `workflows`, `pre-commit` and
+  `CodeQL`: renaming one of these jobs means updating both rulesets.
+- When the site's stack is chosen, its language joins `codeql.yml`'s matrix and
+  a `dependency-review` job joins `ci.yml` (ADR 0002).
 - `pre-commit install` once per clone (a cloud session's
   `.claude/hooks/session-start.sh` does it): a commit then runs the hooks
   `lint.yml` runs, actionlint and zizmor included.
 - A merge deploys nothing: `deploy.yml` runs only on a dispatch from `main`,
-  because GitHub Free gives a private repository no environment to gate it
-  (ADR 0002 of the platform repository, `AdCodicem/infra`).
+  and its job that holds the deploy identity runs in the `production`
+  environment, which waits for the maintainer's approval: the identity trusts
+  that environment only (ADR 0002).
 - `infra/` holds only this site's resources (static web app, DNS zone); the
   resource group, identities, budget and Log Analytics belong to the platform
   repository.
