@@ -1,11 +1,12 @@
 # Deploys the personal site's infrastructure to production: a deployment stack in
 # rg-adcodicem. The site's own deployment joins this workflow with its stack.
 #
-# The repository is private on GitHub Free: no `production` environment and no
-# approval. The deploy identity trusts the `main` branch only
-# (repo:AdCodicem/adcodicem.dev:ref:refs/heads/main), and a deployment runs only
-# on a deliberate dispatch from `main`, after CI: a merge deploys nothing, so an
-# unattended Renovate merge never reaches production (ADR 0002 of AdCodicem/infra).
+# A deployment runs only on a deliberate dispatch from `main`, after CI: a merge
+# deploys nothing, so an unattended Renovate merge never reaches production. The
+# job that holds the deploy identity runs in the `production` environment, which
+# accepts `main` only and waits for the maintainer's approval; the identity
+# trusts that environment (repo:AdCodicem@<id>/adcodicem.dev@<id>:environment:production,
+# ADR 0002).
 name: deploy
 
 on:
@@ -28,6 +29,9 @@ jobs:
   infrastructure:
     needs: ci
     if: github.ref == 'refs/heads/main'
+    environment:
+      name: production
+      url: https://www.adcodicem.dev
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
