@@ -20,11 +20,6 @@
   ],
   "packageRules": [
     {
-      "description": "Actions minutes are counted on this private repository and every update runs the whole CI: updates come once a week, in one batch per group. Security fixes ignore the schedule.",
-      "matchPackageNames": ["*"],
-      "schedule": ["before 6am on monday"]
-    },
-    {
       "description": "Infrastructure ships in no package: Bicep updates release nothing",
       "matchManagers": ["bicep", "custom.regex"],
       "matchDepNames": ["/^avm\\//", "/^Microsoft\\./"],
