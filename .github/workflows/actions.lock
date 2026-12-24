@@ -5,14 +5,14 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906'
+        - 'azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
     '.github/workflows/deploy.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'azure/bicep-deploy@c66bb161da87636b24a64aa8e0a427645d846c57'
-        - 'azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906'
+        - 'azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e'
     '.github/workflows/lint.yml':
         - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -43,9 +43,9 @@ dependencies:
         commit: 'sha1-c66bb161da87636b24a64aa8e0a427645d846c57'
         owner_id: 6844498
         repo_id: 856564861
-    'azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906':
-        ref: 'v3.1.0'
-        commit: 'sha1-a641126d1b8aa4d1fa005f4f92df94a3a4c4c906'
+    'azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e':
+        ref: 'v3.1.1'
+        commit: 'sha1-dd104cccd42cbd608de2c6d3d0c5822097a29b4e'
         owner_id: 6844498
         repo_id: 210798615
     'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c':
