@@ -17,7 +17,7 @@ workflows:
         - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
     '.github/workflows/pr-title.yml':
-        - 'amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5'
+        - 'amannn/action-semantic-pull-request@b0fd9c20aede61f407aa35cbbc880859a51ceac5'
     '.github/workflows/scorecards.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
@@ -33,9 +33,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5':
-        ref: 'v6.1.4'
-        commit: 'sha1-66e72920af32222769c386d81f89656ebcb6d6d5'
+    'amannn/action-semantic-pull-request@b0fd9c20aede61f407aa35cbbc880859a51ceac5':
+        ref: 'v6.1.5'
+        commit: 'sha1-b0fd9c20aede61f407aa35cbbc880859a51ceac5'
         owner_id: 4038316
         repo_id: 220418983
     'azure/bicep-deploy@c66bb161da87636b24a64aa8e0a427645d846c57':
